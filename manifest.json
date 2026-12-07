@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "BC Crash Lab",
+  "version": "0.1.0",
+  "description": "Scrape BC.Game crash data, generate provably-fair history, and analyze it on-page.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://bc.game/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "BC Crash Lab"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://bc.game/game/crash*"
+      ],
+      "js": [
+        "src/core.js",
+        "src/content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

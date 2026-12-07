@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BC Crash Lab</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="../src/core.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <div class="app-shell">
+        <header class="hero">
+            <div class="hero__copy">
+                <!-- <p class="hero__eyebrow">BC.Game Crash</p> -->
+                <!-- <h1 class="hero__title">Threshold Board</h1> -->
+                <div class="hero__status-line">
+                    <span id="status-pill" class="status-pill">Idle</span>
+                    <span id="status-text" class="status-text">Open the BC.Game crash page in another tab, then refresh.</span>
+                </div>
+            </div>
+            <div class="hero__controls">
+                <label class="field field--wide">
+                    <span>Analysis hash</span>
+                    <input id="hash-input" type="text" placeholder="64-char game hash">
+                </label>
+                <div class="button-stack">
+                    <button id="use-live-btn" class="btn btn--ghost" type="button">Use Live</button>
+                    <button id="refresh-source-btn" class="btn btn--ghost" type="button">Refresh Source</button>
+                    <button id="analyze-btn" class="btn" type="button">Rebuild</button>
+                </div>
+                <label class="field">
+                    <span>Salt</span>
+                    <input id="salt-input" type="text">
+                </label>
+                <label class="field field--small">
+                    <span>History</span>
+                    <input id="count-input" type="number" min="100" max="1000000" step="100">
+                </label>
+            </div>
+        </header>
+
+        <main class="layout">
+            <section class="column column--left">
+                <article class="panel panel--trend">
+                    <div class="panel__header">
+                        <div class="trend-head">
+                            <p class="panel__eyebrow">Left Side</p>
+                            <div class="trend-title-row">
+                                <h2 class="panel__title">Trend</h2>
+                                <div id="trend-summary" class="trend-summary">
+                                    <span class="trend-summary__item">1x = <strong>--</strong></span>
+                                    <span class="trend-summary__item">10x = <strong>--</strong></span>
+                                    <span class="trend-summary__item">100x = <strong>--</strong></span>
+                                    <span class="trend-summary__item">1000x = <strong>--</strong></span>
+                                    <span class="trend-summary__item">2x over = <strong>--</strong></span>
+                                    <span class="trend-summary__item">2x under = <strong>--</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="trend-meta">
+                            <span id="trend-depth" class="panel__caption">Max depth --</span>
+                            <span id="trend-caption" class="panel__caption">Threshold 2x</span>
+                        </div>
+                    </div>
+                    <section class="toolbar">
+                        <div class="toolbar__group">
+                            <span class="toolbar__label">Trend threshold</span>
+                            <div id="threshold-buttons" class="threshold-buttons"></div>
+                            <div class="custom-threshold">
+                                <input id="custom-threshold-input" type="number" min="1" max="100000" step="0.01" placeholder="Custom">
+                                <button id="apply-custom-threshold" class="btn btn--ghost" type="button">Apply</button>
+                            </div>
+                        </div>
+                        <div class="toolbar__group toolbar__group--metrics">
+                            <article class="metric-card">
+                                <span>Live crash</span>
+                                <strong id="live-crash">--</strong>
+                            </article>
+                        </div>
+                    </section>
+                    <section class="toolbar">
+                        <div class="toolbar__group">
+                            <span class="toolbar__label">Range lookup</span>
+                            <div class="custom-threshold">
+                                <input id="range-from-input" type="number" min="1" max="100000" step="0.01" placeholder="From (e.g. 2)">
+                                <input id="range-to-input" type="number" min="1" max="100000" step="0.01" placeholder="To (e.g. 2.5)">
+                                <button id="apply-range-btn" class="btn btn--ghost" type="button">Apply</button>
+                            </div>
+                        </div>
+                    </section>
+                    <div id="range-result" class="range-result"></div>
+                    <div id="trend-board" class="trend-board"></div>
+                </article>
+            </section>
+
+            <section class="column column--right">
+                <article class="panel panel--streaks">
+                    <div class="panel__header">
+                        <div>
+                            <p class="panel__eyebrow">Right Side</p>
+                            <h2 class="panel__title">Threshold Streak Counts</h2>
+                        </div>
+                        <span id="streak-caption" class="panel__caption">Recent left / old right alternating depth</span>
+                    </div>
+                    <div class="streak-toolbar">
+                        <span class="streak-toolbar__label">Visible thresholds</span>
+                        <div id="streak-threshold-filters" class="streak-threshold-filters"></div>
+                    </div>
+                    <div id="streak-panel" class="streak-panel"></div>
+                </article>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
